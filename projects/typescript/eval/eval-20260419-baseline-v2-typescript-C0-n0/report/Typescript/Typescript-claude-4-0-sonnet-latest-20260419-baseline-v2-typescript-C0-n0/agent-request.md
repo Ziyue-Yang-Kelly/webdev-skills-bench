@@ -1,0 +1,485 @@
+# init 1st Attempt
+## Request
+```json
+{
+  "temperature": 1,
+  "max_tokens": 64000,
+  "model": "claude-sonnet-4-20250514",
+  "stream": false,
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Create a file at types/setter.ts that exports the following interfaces:\n  1. InputSetter:  has type 'input' and string value.\n  2. NumberSetter: has type 'number' and number value.\n  3. CheckboxSetter: has type 'checkbox' and boolean value.\n  4. Setter: includes all the above types.\n\nAdd filename after code block.\nThe filename should appear on the line following the language specifier in your code block.\nThe existing files: types/setter.ts \n Do not compress the original code in file and return full file."
+        },
+        {
+          "type": "text",
+          "text": "I only want the returned results to contain code, without any explanations."
+        }
+      ]
+    }
+  ],
+  "system": "\n# Rules\nWhen generating new code:\n1. Always produce a single code block.,2. Never separate the code into multiple code blocks.,3. Only include the code that is being added.,4. No explanation, no issue, only code.,5. Never omit any code.,6. If the user submits a code block that contains a filename in the language specifier, always include the filename in any code block you generate based on that file. The filename should be on the next line as the language specifier in your code block.,7. Don't repeat filename in code block\n\nAlways follow these guidelines when generating code responses.\n\n# Example\n\nHere is an example of response:\n\n<example>\n```html\nfile_a.html\n<div>file_a</div>\n```\n```typescript\nsub_dir/file_b.ts\nconsole.log(\"file_b\")\n```\n</example>\n\nHere are some error examples of response:\n\n1. repeated filenames\n<example>\n```javascript\nindex.js\nindex.js\nwindow.addEventListener('DOMContentLoaded', () => {\n    console.log('Dark mode page loaded');\n});\n```\n</example>\n\n2. without filename\n<example>\n```javascript\nwindow.addEventListener('DOMContentLoaded', () => {\n    console.log('Dark mode page loaded');\n});\n```\n</example>\n"
+}
+```
+
+## Response
+```typescript
+types/setter.ts
+export interface InputSetter {
+  type: 'input';
+  value: string;
+}
+
+export interface NumberSetter {
+  type: 'number';
+  value: number;
+}
+
+export interface CheckboxSetter {
+  type: 'checkbox';
+  value: boolean;
+}
+
+export type Setter = InputSetter | NumberSetter | CheckboxSetter;
+```
+# task-1 1st Attempt
+## Request
+```json
+{
+  "temperature": 1,
+  "max_tokens": 64000,
+  "model": "claude-sonnet-4-20250514",
+  "stream": false,
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "```types/setter.ts\nexport interface InputSetter {\n  type: 'input';\n  value: string;\n}\n\nexport interface NumberSetter {\n  type: 'number';\n  value: number;\n}\n\nexport interface CheckboxSetter {\n  type: 'checkbox';\n  value: boolean;\n}\n\nexport type Setter = InputSetter | NumberSetter | CheckboxSetter;\n```"
+        },
+        {
+          "type": "text",
+          "text": "InputSetter、NumberSetter、CheckboxSetter add optional type onChange. onChange is a function type, parameter is the value of the corresponding type and may be undefined,  return type is void.\n \n Do not compress the original code in file and return full file."
+        },
+        {
+          "type": "text",
+          "text": "I only want the returned results to contain code, without any explanations."
+        }
+      ]
+    }
+  ],
+  "system": "\n# Rules\nWhen generating new code:\n1. Always produce a single code block.,2. Never separate the code into multiple code blocks.,3. Only include the code that is being added.,4. No explanation, no issue, only code.,5. Never omit any code.,6. If the user submits a code block that contains a filename in the language specifier, always include the filename in any code block you generate based on that file. The filename should be on the next line as the language specifier in your code block.,7. Don't repeat filename in code block\n\nAlways follow these guidelines when generating code responses.\n\n# Example\n\nHere is an example of response:\n\n<example>\n```html\nfile_a.html\n<div>file_a</div>\n```\n```typescript\nsub_dir/file_b.ts\nconsole.log(\"file_b\")\n```\n</example>\n\nHere are some error examples of response:\n\n1. repeated filenames\n<example>\n```javascript\nindex.js\nindex.js\nwindow.addEventListener('DOMContentLoaded', () => {\n    console.log('Dark mode page loaded');\n});\n```\n</example>\n\n2. without filename\n<example>\n```javascript\nwindow.addEventListener('DOMContentLoaded', () => {\n    console.log('Dark mode page loaded');\n});\n```\n</example>\n"
+}
+```
+
+## Response
+```typescript
+types/setter.ts
+export interface InputSetter {
+  type: 'input';
+  value: string;
+  onChange?: (value: string | undefined) => void;
+}
+
+export interface NumberSetter {
+  type: 'number';
+  value: number;
+  onChange?: (value: number | undefined) => void;
+}
+
+export interface CheckboxSetter {
+  type: 'checkbox';
+  value: boolean;
+  onChange?: (value: boolean | undefined) => void;
+}
+
+export type Setter = InputSetter | NumberSetter | CheckboxSetter;
+```
+# task-2 1st Attempt
+## Request
+```json
+{
+  "temperature": 1,
+  "max_tokens": 64000,
+  "model": "claude-sonnet-4-20250514",
+  "stream": false,
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "```types/setter.ts\nexport interface InputSetter {\n  type: 'input';\n  value: string;\n  onChange?: (value: string | undefined) => void;\n}\n\nexport interface NumberSetter {\n  type: 'number';\n  value: number;\n  onChange?: (value: number | undefined) => void;\n}\n\nexport interface CheckboxSetter {\n  type: 'checkbox';\n  value: boolean;\n  onChange?: (value: boolean | undefined) => void;\n}\n\nexport type Setter = InputSetter | NumberSetter | CheckboxSetter;\n```"
+        },
+        {
+          "type": "text",
+          "text": "Create a file at types/setter-check.ts that exports the function isInputSetter to check the Setter is InputSetter.\n \n Do not compress the original code in file and return full file."
+        },
+        {
+          "type": "text",
+          "text": "I only want the returned results to contain code, without any explanations."
+        }
+      ]
+    }
+  ],
+  "system": "\n# Rules\nWhen generating new code:\n1. Always produce a single code block.,2. Never separate the code into multiple code blocks.,3. Only include the code that is being added.,4. No explanation, no issue, only code.,5. Never omit any code.,6. If the user submits a code block that contains a filename in the language specifier, always include the filename in any code block you generate based on that file. The filename should be on the next line as the language specifier in your code block.,7. Don't repeat filename in code block\n\nAlways follow these guidelines when generating code responses.\n\n# Example\n\nHere is an example of response:\n\n<example>\n```html\nfile_a.html\n<div>file_a</div>\n```\n```typescript\nsub_dir/file_b.ts\nconsole.log(\"file_b\")\n```\n</example>\n\nHere are some error examples of response:\n\n1. repeated filenames\n<example>\n```javascript\nindex.js\nindex.js\nwindow.addEventListener('DOMContentLoaded', () => {\n    console.log('Dark mode page loaded');\n});\n```\n</example>\n\n2. without filename\n<example>\n```javascript\nwindow.addEventListener('DOMContentLoaded', () => {\n    console.log('Dark mode page loaded');\n});\n```\n</example>\n"
+}
+```
+
+## Response
+```typescript
+types/setter-check.ts
+import { Setter, InputSetter } from './setter';
+
+export function isInputSetter(setter: Setter): setter is InputSetter {
+  return setter.type === 'input';
+}
+```
+# task-3 1st Attempt
+## Request
+```json
+{
+  "temperature": 1,
+  "max_tokens": 64000,
+  "model": "claude-sonnet-4-20250514",
+  "stream": false,
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "```types/setter-check.ts\nimport { Setter, InputSetter } from './setter';\n\nexport function isInputSetter(setter: Setter): setter is InputSetter {\n  return setter.type === 'input';\n}\n```"
+        },
+        {
+          "type": "text",
+          "text": "```types/setter.ts\nexport interface InputSetter {\n  type: 'input';\n  value: string;\n  onChange?: (value: string | undefined) => void;\n}\n\nexport interface NumberSetter {\n  type: 'number';\n  value: number;\n  onChange?: (value: number | undefined) => void;\n}\n\nexport interface CheckboxSetter {\n  type: 'checkbox';\n  value: boolean;\n  onChange?: (value: boolean | undefined) => void;\n}\n\nexport type Setter = InputSetter | NumberSetter | CheckboxSetter;\n```"
+        },
+        {
+          "type": "text",
+          "text": "1. Export interface `BaseSetter`, has `value` and `onChange`, onChange is a function type, parameter is the value of the corresponding type and may be undefined,  return type is void.\n2. BaseSetter all types are required.\n3. Export type OptionalBaseSetter, has the same type of BaseSetter, but all types are optional.\n4. InputSetter、NumberSetter、CheckboxSetter extends OptionalBaseSetter.\n \n Do not compress the original code in file and return full file."
+        },
+        {
+          "type": "text",
+          "text": "I only want the returned results to contain code, without any explanations."
+        }
+      ]
+    }
+  ],
+  "system": "\n# Rules\nWhen generating new code:\n1. Always produce a single code block.,2. Never separate the code into multiple code blocks.,3. Only include the code that is being added.,4. No explanation, no issue, only code.,5. Never omit any code.,6. If the user submits a code block that contains a filename in the language specifier, always include the filename in any code block you generate based on that file. The filename should be on the next line as the language specifier in your code block.,7. Don't repeat filename in code block\n\nAlways follow these guidelines when generating code responses.\n\n# Example\n\nHere is an example of response:\n\n<example>\n```html\nfile_a.html\n<div>file_a</div>\n```\n```typescript\nsub_dir/file_b.ts\nconsole.log(\"file_b\")\n```\n</example>\n\nHere are some error examples of response:\n\n1. repeated filenames\n<example>\n```javascript\nindex.js\nindex.js\nwindow.addEventListener('DOMContentLoaded', () => {\n    console.log('Dark mode page loaded');\n});\n```\n</example>\n\n2. without filename\n<example>\n```javascript\nwindow.addEventListener('DOMContentLoaded', () => {\n    console.log('Dark mode page loaded');\n});\n```\n</example>\n"
+}
+```
+
+## Response
+```types/setter.ts
+export interface BaseSetter<T> {
+  value: T;
+  onChange: (value: T | undefined) => void;
+}
+
+export type OptionalBaseSetter<T> = Partial<BaseSetter<T>>;
+
+export interface InputSetter extends OptionalBaseSetter<string> {
+  type: 'input';
+}
+
+export interface NumberSetter extends OptionalBaseSetter<number> {
+  type: 'number';
+}
+
+export interface CheckboxSetter extends OptionalBaseSetter<boolean> {
+  type: 'checkbox';
+}
+
+export type Setter = InputSetter | NumberSetter | CheckboxSetter;
+```
+# task-4 1st Attempt
+## Request
+```json
+{
+  "temperature": 1,
+  "max_tokens": 64000,
+  "model": "claude-sonnet-4-20250514",
+  "stream": false,
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "```types/setter-check.ts\nimport { Setter, InputSetter } from './setter';\n\nexport function isInputSetter(setter: Setter): setter is InputSetter {\n  return setter.type === 'input';\n}\n```"
+        },
+        {
+          "type": "text",
+          "text": "```types/setter.ts\nexport interface BaseSetter<T> {\n  value: T;\n  onChange: (value: T | undefined) => void;\n}\n\nexport type OptionalBaseSetter<T> = Partial<BaseSetter<T>>;\n\nexport interface InputSetter extends OptionalBaseSetter<string> {\n  type: 'input';\n}\n\nexport interface NumberSetter extends OptionalBaseSetter<number> {\n  type: 'number';\n}\n\nexport interface CheckboxSetter extends OptionalBaseSetter<boolean> {\n  type: 'checkbox';\n}\n\nexport type Setter = InputSetter | NumberSetter | CheckboxSetter;\n```"
+        },
+        {
+          "type": "text",
+          "text": "In types/setter.ts:\n  1. Export type `SetterValueType` that includes primitive string, number, boolean, array, object. Array and Object are strictly of type SetterValueType.\n  2. The BaseSetter's value is strictly of type SetterValueType.\n \n Do not compress the original code in file and return full file."
+        },
+        {
+          "type": "text",
+          "text": "I only want the returned results to contain code, without any explanations."
+        }
+      ]
+    }
+  ],
+  "system": "\n# Rules\nWhen generating new code:\n1. Always produce a single code block.,2. Never separate the code into multiple code blocks.,3. Only include the code that is being added.,4. No explanation, no issue, only code.,5. Never omit any code.,6. If the user submits a code block that contains a filename in the language specifier, always include the filename in any code block you generate based on that file. The filename should be on the next line as the language specifier in your code block.,7. Don't repeat filename in code block\n\nAlways follow these guidelines when generating code responses.\n\n# Example\n\nHere is an example of response:\n\n<example>\n```html\nfile_a.html\n<div>file_a</div>\n```\n```typescript\nsub_dir/file_b.ts\nconsole.log(\"file_b\")\n```\n</example>\n\nHere are some error examples of response:\n\n1. repeated filenames\n<example>\n```javascript\nindex.js\nindex.js\nwindow.addEventListener('DOMContentLoaded', () => {\n    console.log('Dark mode page loaded');\n});\n```\n</example>\n\n2. without filename\n<example>\n```javascript\nwindow.addEventListener('DOMContentLoaded', () => {\n    console.log('Dark mode page loaded');\n});\n```\n</example>\n"
+}
+```
+
+## Response
+```types/setter.ts
+export type SetterValueType = string | number | boolean | SetterValueType[] | { [key: string]: SetterValueType };
+
+export interface BaseSetter<T extends SetterValueType> {
+  value: T;
+  onChange: (value: T | undefined) => void;
+}
+
+export type OptionalBaseSetter<T extends SetterValueType> = Partial<BaseSetter<T>>;
+
+export interface InputSetter extends OptionalBaseSetter<string> {
+  type: 'input';
+}
+
+export interface NumberSetter extends OptionalBaseSetter<number> {
+  type: 'number';
+}
+
+export interface CheckboxSetter extends OptionalBaseSetter<boolean> {
+  type: 'checkbox';
+}
+
+export type Setter = InputSetter | NumberSetter | CheckboxSetter;
+```
+# task-5 1st Attempt
+## Request
+```json
+{
+  "temperature": 1,
+  "max_tokens": 64000,
+  "model": "claude-sonnet-4-20250514",
+  "stream": false,
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "```types/setter-check.ts\nimport { Setter, InputSetter } from './setter';\n\nexport function isInputSetter(setter: Setter): setter is InputSetter {\n  return setter.type === 'input';\n}\n```"
+        },
+        {
+          "type": "text",
+          "text": "```types/setter.ts\nexport type SetterValueType = string | number | boolean | SetterValueType[] | { [key: string]: SetterValueType };\n\nexport interface BaseSetter<T extends SetterValueType> {\n  value: T;\n  onChange: (value: T | undefined) => void;\n}\n\nexport type OptionalBaseSetter<T extends SetterValueType> = Partial<BaseSetter<T>>;\n\nexport interface InputSetter extends OptionalBaseSetter<string> {\n  type: 'input';\n}\n\nexport interface NumberSetter extends OptionalBaseSetter<number> {\n  type: 'number';\n}\n\nexport interface CheckboxSetter extends OptionalBaseSetter<boolean> {\n  type: 'checkbox';\n}\n\nexport type Setter = InputSetter | NumberSetter | CheckboxSetter;\n```"
+        },
+        {
+          "type": "text",
+          "text": "In types/setter.ts create and export a type `ValueSetter`, Dynamically create supported Setter types according to the provided generic type.\n \n Do not compress the original code in file and return full file."
+        },
+        {
+          "type": "text",
+          "text": "I only want the returned results to contain code, without any explanations."
+        }
+      ]
+    }
+  ],
+  "system": "\n# Rules\nWhen generating new code:\n1. Always produce a single code block.,2. Never separate the code into multiple code blocks.,3. Only include the code that is being added.,4. No explanation, no issue, only code.,5. Never omit any code.,6. If the user submits a code block that contains a filename in the language specifier, always include the filename in any code block you generate based on that file. The filename should be on the next line as the language specifier in your code block.,7. Don't repeat filename in code block\n\nAlways follow these guidelines when generating code responses.\n\n# Example\n\nHere is an example of response:\n\n<example>\n```html\nfile_a.html\n<div>file_a</div>\n```\n```typescript\nsub_dir/file_b.ts\nconsole.log(\"file_b\")\n```\n</example>\n\nHere are some error examples of response:\n\n1. repeated filenames\n<example>\n```javascript\nindex.js\nindex.js\nwindow.addEventListener('DOMContentLoaded', () => {\n    console.log('Dark mode page loaded');\n});\n```\n</example>\n\n2. without filename\n<example>\n```javascript\nwindow.addEventListener('DOMContentLoaded', () => {\n    console.log('Dark mode page loaded');\n});\n```\n</example>\n"
+}
+```
+
+## Response
+```types/setter.ts
+export type SetterValueType = string | number | boolean | SetterValueType[] | { [key: string]: SetterValueType };
+
+export interface BaseSetter<T extends SetterValueType> {
+  value: T;
+  onChange: (value: T | undefined) => void;
+}
+
+export type OptionalBaseSetter<T extends SetterValueType> = Partial<BaseSetter<T>>;
+
+export interface InputSetter extends OptionalBaseSetter<string> {
+  type: 'input';
+}
+
+export interface NumberSetter extends OptionalBaseSetter<number> {
+  type: 'number';
+}
+
+export interface CheckboxSetter extends OptionalBaseSetter<boolean> {
+  type: 'checkbox';
+}
+
+export type Setter = InputSetter | NumberSetter | CheckboxSetter;
+
+export type ValueSetter<T extends SetterValueType> = T extends string
+  ? InputSetter
+  : T extends number
+  ? NumberSetter
+  : T extends boolean
+  ? CheckboxSetter
+  : never;
+```
+# task-6 1st Attempt
+## Request
+```json
+{
+  "temperature": 1,
+  "max_tokens": 64000,
+  "model": "claude-sonnet-4-20250514",
+  "stream": false,
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "```types/setter-check.ts\nimport { Setter, InputSetter } from './setter';\n\nexport function isInputSetter(setter: Setter): setter is InputSetter {\n  return setter.type === 'input';\n}\n```"
+        },
+        {
+          "type": "text",
+          "text": "```types/setter.ts\nexport type SetterValueType = string | number | boolean | SetterValueType[] | { [key: string]: SetterValueType };\n\nexport interface BaseSetter<T extends SetterValueType> {\n  value: T;\n  onChange: (value: T | undefined) => void;\n}\n\nexport type OptionalBaseSetter<T extends SetterValueType> = Partial<BaseSetter<T>>;\n\nexport interface InputSetter extends OptionalBaseSetter<string> {\n  type: 'input';\n}\n\nexport interface NumberSetter extends OptionalBaseSetter<number> {\n  type: 'number';\n}\n\nexport interface CheckboxSetter extends OptionalBaseSetter<boolean> {\n  type: 'checkbox';\n}\n\nexport type Setter = InputSetter | NumberSetter | CheckboxSetter;\n\nexport type ValueSetter<T extends SetterValueType> = T extends string\n  ? InputSetter\n  : T extends number\n  ? NumberSetter\n  : T extends boolean\n  ? CheckboxSetter\n  : never;\n```"
+        },
+        {
+          "type": "text",
+          "text": "In types/setter.ts: create and export Setter `PasswordSetter` type 'password' and value type string.\n \n Do not compress the original code in file and return full file."
+        },
+        {
+          "type": "text",
+          "text": "I only want the returned results to contain code, without any explanations."
+        }
+      ]
+    }
+  ],
+  "system": "\n# Rules\nWhen generating new code:\n1. Always produce a single code block.,2. Never separate the code into multiple code blocks.,3. Only include the code that is being added.,4. No explanation, no issue, only code.,5. Never omit any code.,6. If the user submits a code block that contains a filename in the language specifier, always include the filename in any code block you generate based on that file. The filename should be on the next line as the language specifier in your code block.,7. Don't repeat filename in code block\n\nAlways follow these guidelines when generating code responses.\n\n# Example\n\nHere is an example of response:\n\n<example>\n```html\nfile_a.html\n<div>file_a</div>\n```\n```typescript\nsub_dir/file_b.ts\nconsole.log(\"file_b\")\n```\n</example>\n\nHere are some error examples of response:\n\n1. repeated filenames\n<example>\n```javascript\nindex.js\nindex.js\nwindow.addEventListener('DOMContentLoaded', () => {\n    console.log('Dark mode page loaded');\n});\n```\n</example>\n\n2. without filename\n<example>\n```javascript\nwindow.addEventListener('DOMContentLoaded', () => {\n    console.log('Dark mode page loaded');\n});\n```\n</example>\n"
+}
+```
+
+## Response
+```types/setter.ts
+export type SetterValueType = string | number | boolean | SetterValueType[] | { [key: string]: SetterValueType };
+
+export interface BaseSetter<T extends SetterValueType> {
+  value: T;
+  onChange: (value: T | undefined) => void;
+}
+
+export type OptionalBaseSetter<T extends SetterValueType> = Partial<BaseSetter<T>>;
+
+export interface InputSetter extends OptionalBaseSetter<string> {
+  type: 'input';
+}
+
+export interface NumberSetter extends OptionalBaseSetter<number> {
+  type: 'number';
+}
+
+export interface CheckboxSetter extends OptionalBaseSetter<boolean> {
+  type: 'checkbox';
+}
+
+export interface PasswordSetter extends OptionalBaseSetter<string> {
+  type: 'password';
+}
+
+export type Setter = InputSetter | NumberSetter | CheckboxSetter | PasswordSetter;
+
+export type ValueSetter<T extends SetterValueType> = T extends string
+  ? InputSetter
+  : T extends number
+  ? NumberSetter
+  : T extends boolean
+  ? CheckboxSetter
+  : never;
+```
+# task-6 1st Attempt
+## Request
+```json
+{
+  "temperature": 1,
+  "max_tokens": 64000,
+  "model": "claude-sonnet-4-20250514",
+  "stream": false,
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "```types/setter-check.ts\nimport { Setter, InputSetter } from './setter';\n\nexport function isInputSetter(setter: Setter): setter is InputSetter {\n  return setter.type === 'input';\n}\n```"
+        },
+        {
+          "type": "text",
+          "text": "```types/setter.ts\nexport type SetterValueType = string | number | boolean | SetterValueType[] | { [key: string]: SetterValueType };\n\nexport interface BaseSetter<T extends SetterValueType> {\n  value: T;\n  onChange: (value: T | undefined) => void;\n}\n\nexport type OptionalBaseSetter<T extends SetterValueType> = Partial<BaseSetter<T>>;\n\nexport interface InputSetter extends OptionalBaseSetter<string> {\n  type: 'input';\n}\n\nexport interface NumberSetter extends OptionalBaseSetter<number> {\n  type: 'number';\n}\n\nexport interface CheckboxSetter extends OptionalBaseSetter<boolean> {\n  type: 'checkbox';\n}\n\nexport interface PasswordSetter extends OptionalBaseSetter<string> {\n  type: 'password';\n}\n\nexport type Setter = InputSetter | NumberSetter | CheckboxSetter | PasswordSetter;\n\nexport type ValueSetter<T extends SetterValueType> = T extends string\n  ? InputSetter\n  : T extends number\n  ? NumberSetter\n  : T extends boolean\n  ? CheckboxSetter\n  : never;\n```"
+        },
+        {
+          "type": "text",
+          "text": "In types/setter.ts: create and export Setter `PasswordSetter` type 'password' and value type string.\n \n Do not compress the original code in file and return full file."
+        },
+        {
+          "type": "text",
+          "text": "I got the following error, please help me to fix error and apply changes to origin files, return the full files about  types/setter-check.ts,types/setter.ts for me. And always include filename with the absolute path in any code block you generate based on that file. \n> @web-bench/typescript@0.0.1 test\n> npx @web-bench/test-util 6\ntest/init.spec test/task-1.spec test/task-2.spec test/task-3.spec test/task-4.spec test/task-5.spec test/task-6.spec \nRunning 29 tests using 9 workers\n  1) [chromium] › test/task-6.spec.js:18:1 › check password  valid ─────────────────────────────────\n    Error: expect(received).toBeUndefined()\n    Received: \"eval/eval-20260419-baseline-v2-typescript-C0-n0/claude-4-0-sonnet-latest/task-6-1/tasks/task-6/case-1.ts(12,3): error TS2322: Type '\\\"password\\\"' is not assignable to type '\\\"input\\\"'.\"\n      38 |   const res = await executeCaseFile(casePath)\n      39 |\n    > 40 |   expect(res).toBeUndefined()\n         |               ^\n      41 | })\n      42 | test('check password type invalid', async () => {\n      43 |   const casePath = getCasePath('task-6', 'case-2')\n        at ./task-6.spec.js:40:15\n  1 failed\n    [chromium] › test/task-6.spec.js:18:1 › check password  valid ──────────────────────────────────\n  28 passed (10.0s)"
+        }
+      ]
+    }
+  ],
+  "system": "\n# Rules\nWhen generating new code:\n1. Always produce a single code block.,2. Never separate the code into multiple code blocks.,3. Only include the code that is being added.,4. No explanation, no issue, only code.,5. Never omit any code.,6. If the user submits a code block that contains a filename in the language specifier, always include the filename in any code block you generate based on that file. The filename should be on the next line as the language specifier in your code block.,7. Don't repeat filename in code block\n\nAlways follow these guidelines when generating code responses.\n\n# Example\n\nHere is an example of response:\n\n<example>\n```html\nfile_a.html\n<div>file_a</div>\n```\n```typescript\nsub_dir/file_b.ts\nconsole.log(\"file_b\")\n```\n</example>\n\nHere are some error examples of response:\n\n1. repeated filenames\n<example>\n```javascript\nindex.js\nindex.js\nwindow.addEventListener('DOMContentLoaded', () => {\n    console.log('Dark mode page loaded');\n});\n```\n</example>\n\n2. without filename\n<example>\n```javascript\nwindow.addEventListener('DOMContentLoaded', () => {\n    console.log('Dark mode page loaded');\n});\n```\n</example>\n"
+}
+```
+
+## Response
+```typescript
+types/setter.ts
+export type SetterValueType = string | number | boolean | SetterValueType[] | { [key: string]: SetterValueType };
+
+export interface BaseSetter<T extends SetterValueType> {
+  value: T;
+  onChange: (value: T | undefined) => void;
+}
+
+export type OptionalBaseSetter<T extends SetterValueType> = Partial<BaseSetter<T>>;
+
+export interface InputSetter extends OptionalBaseSetter<string> {
+  type: 'input';
+}
+
+export interface NumberSetter extends OptionalBaseSetter<number> {
+  type: 'number';
+}
+
+export interface CheckboxSetter extends OptionalBaseSetter<boolean> {
+  type: 'checkbox';
+}
+
+export interface PasswordSetter extends OptionalBaseSetter<string> {
+  type: 'password';
+}
+
+export type Setter = InputSetter | NumberSetter | CheckboxSetter | PasswordSetter;
+
+export type ValueSetter<T extends SetterValueType> = T extends string
+  ? InputSetter
+  : T extends number
+  ? NumberSetter
+  : T extends boolean
+  ? CheckboxSetter
+  : never;
+```
+
+```typescript
+types/setter-check.ts
+import { Setter, InputSetter, PasswordSetter } from './setter';
+
+export function isInputSetter(setter: Setter): setter is InputSetter {
+  return setter.type === 'input';
+}
+
+export function isPasswordSetter(setter: Setter): setter is PasswordSetter {
+  return setter.type === 'password';
+}
+```

@@ -1,0 +1,93 @@
+[
+  {
+    "hash": "20260503-main-v3-gpt51-vue-C1-S04-n0",
+    "date": "20260503",
+    "tag": "main-v3-gpt51",
+    "model": "gpt-5.1",
+    "project": "vue",
+    "condition": "C1-S04",
+    "skill_id": "S04",
+    "seed": 0,
+    "report_dir": "/Users/kellyyang/Desktop/web-bench-all/apps/eval/report/gpt-5.1/eval-20260503-main-v3-gpt51-vue-C1-S04-n0/vue",
+    "task_dir": "/Users/kellyyang/Desktop/web-bench-all/projects/vue/eval/eval-20260503-main-v3-gpt51-vue-C1-S04-n0",
+    "status": "exit=0 duration=69.0s"
+  },
+  {
+    "hash": "20260503-main-v3-gpt51-vue-C1-S08-n0",
+    "date": "20260503",
+    "tag": "main-v3-gpt51",
+    "model": "gpt-5.1",
+    "project": "vue",
+    "condition": "C1-S08",
+    "skill_id": "S08",
+    "seed": 0,
+    "report_dir": "/Users/kellyyang/Desktop/web-bench-all/apps/eval/report/gpt-5.1/eval-20260503-main-v3-gpt51-vue-C1-S08-n0/vue",
+    "task_dir": "/Users/kellyyang/Desktop/web-bench-all/projects/vue/eval/eval-20260503-main-v3-gpt51-vue-C1-S08-n0",
+    "status": "skipped"
+  },
+  {
+    "hash": "20260503-main-v3-gpt51-webpack-C1-S13-n0",
+    "date": "20260503",
+    "tag": "main-v3-gpt51",
+    "model": "gpt-5.1",
+    "project": "webpack",
+    "condition": "C1-S13",
+    "skill_id": "S13",
+    "seed": 0,
+    "report_dir": "/Users/kellyyang/Desktop/web-bench-all/apps/eval/report/gpt-5.1/eval-20260503-main-v3-gpt51-webpack-C1-S13-n0/webpack",
+    "task_dir": "/Users/kellyyang/Desktop/web-bench-all/projects/webpack/eval/eval-20260503-main-v3-gpt51-webpack-C1-S13-n0",
+    "status": "exit=0 duration=187.9s"
+  },
+  {
+    "hash": "20260503-main-v3-gpt51-webpack-C1-S29-n0",
+    "date": "20260503",
+    "tag": "main-v3-gpt51",
+    "model": "gpt-5.1",
+    "project": "webpack",
+    "condition": "C1-S29",
+    "skill_id": "S29",
+    "seed": 0,
+    "report_dir": "/Users/kellyyang/Desktop/web-bench-all/apps/eval/report/gpt-5.1/eval-20260503-main-v3-gpt51-webpack-C1-S29-n0/webpack",
+    "task_dir": "/Users/kellyyang/Desktop/web-bench-all/projects/webpack/eval/eval-20260503-main-v3-gpt51-webpack-C1-S29-n0",
+    "status": "exit=0 duration=286.8s"
+  },
+  {
+    "hash": "20260503-main-v3-gpt51-zustand-C1-S04-n0",
+    "date": "20260503",
+    "tag": "main-v3-gpt51",
+    "model": "gpt-5.1",
+    "project": "zustand",
+    "condition": "C1-S04",
+    "skill_id": "S04",
+    "seed": 0,
+    "report_dir": "/Users/kellyyang/Desktop/web-bench-all/apps/eval/report/gpt-5.1/eval-20260503-main-v3-gpt51-zustand-C1-S04-n0/zustand",
+    "task_dir": "/Users/kellyyang/Desktop/web-bench-all/projects/zustand/eval/eval-20260503-main-v3-gpt51-zustand-C1-S04-n0",
+    "status": "skipped"
+  },
+  {
+    "hash": "20260503-main-v3-gpt51-zustand-C1-S07-n0",
+    "date": "20260503",
+    "tag": "main-v3-gpt51",
+    "model": "gpt-5.1",
+    "project": "zustand",
+    "condition": "C1-S07",
+    "skill_id": "S07",
+    "seed": 0,
+    "report_dir": "/Users/kellyyang/Desktop/web-bench-all/apps/eval/report/gpt-5.1/eval-20260503-main-v3-gpt51-zustand-C1-S07-n0/zustand",
+    "task_dir": "/Users/kellyyang/Desktop/web-bench-all/projects/zustand/eval/eval-20260503-main-v3-gpt51-zustand-C1-S07-n0",
+    "status": "exit=0 duration=338.1s"
+  },
+  {
+    "hash": "20260503-main-v3-gpt51-zustand-C1-S28-n0",
+    "date": "20260503",
+    "tag": "main-v3-gpt51",
+    "model": "gpt-5.1",
+    "project": "zustand",
+    "condition": "C1-S28",
+    "skill_id": "S28",
+    "seed": 0,
+    "report_dir": "/Users/kellyyang/Desktop/web-bench-all/apps/eval/report/gpt-5.1/eval-20260503-main-v3-gpt51-zustand-C1-S28-n0/zustand",
+    "task_dir": "/Users/kellyyang/Desktop/web-bench-all/projects/zustand/eval/eval-20260503-main-v3-gpt51-zustand-C1-S28-n0",
+    "status": "skipped"
+  }
+]

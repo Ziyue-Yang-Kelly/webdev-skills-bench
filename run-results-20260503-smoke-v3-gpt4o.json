@@ -1,0 +1,15 @@
+[
+  {
+    "hash": "20260503-smoke-v3-gpt4o-fastify-C0-n0",
+    "date": "20260503",
+    "tag": "smoke-v3-gpt4o",
+    "model": "openai/gpt-4o-2024-11-20",
+    "project": "fastify",
+    "condition": "C0",
+    "skill_id": null,
+    "seed": 0,
+    "report_dir": "/Users/kellyyang/Desktop/web-bench/apps/eval/report/openai/gpt-4o-2024-11-20/eval-20260503-smoke-v3-gpt4o-fastify-C0-n0/fastify",
+    "task_dir": "/Users/kellyyang/Desktop/web-bench/projects/fastify/eval/eval-20260503-smoke-v3-gpt4o-fastify-C0-n0",
+    "status": "exit=0 duration=12.4s"
+  }
+]

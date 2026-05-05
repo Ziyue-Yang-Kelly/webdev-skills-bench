@@ -1,0 +1,5 @@
+/tmp/mindrally: 47f47c12e62f62b5e171bd5af61d0fc24b329701
+/tmp/webgpu: af2319bd01bb7cc881267a9ef42cafdaf5e9029d
+/tmp/claudeskillz: fafc4690cff2a2420be1d0bd80a6d18c5091904a
+/tmp/d3js: e198c87d03f1c9811acbff681886fac24baee53d
+/tmp/webdev-agent: 3636ab6cecea26224c10ea13239f694972e14083
